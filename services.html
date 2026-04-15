@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Services | Charlie's MTB Servicing</title>
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background: #0d0d0d;
+      color: white;
+    }
+
+    .navbar {
+      background: rgba(0, 0, 0, 0.95);
+      padding: 18px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      border-bottom: 1px solid #1f1f1f;
+    }
+
+    .brand {
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: 1px;
+    }
+
+    .menu a {
+      color: #d0d0d0;
+      margin-left: 18px;
+      text-decoration: none;
+      transition: 0.3s;
+      font-size: 15px;
+    }
+
+    .menu a:hover,
+    .menu a.active {
+      color: #d4af37;
+    }
+
+    .page-hero {
+      padding: 80px 20px 50px;
+      text-align: center;
+      background: linear-gradient(135deg, #000000, #171717);
+    }
+
+    .page-hero h1 {
+      margin: 0 0 14px;
+      font-size: 48px;
+    }
+
+    .page-hero p {
+      max-width: 760px;
+      margin: 0 auto;
+      color: #bdbdbd;
+      line-height: 1.7;
+    }
+
+    .section {
+      padding: 80px 20px;
+    }
+
+    .container {
+      max-width: 1180px;
+      margin: auto;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 16px;
+      color: #d4af37;
+      font-size: 16px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    .section-heading {
+      text-align: center;
+      font-size: 38px;
+      margin: 0 0 16px;
+    }
+
+    .section-text {
+      text-align: center;
+      max-width: 760px;
+      margin: 0 auto 42px;
+      color: #bdbdbd;
+      line-height: 1.7;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .card {
+      background: #111;
+      border: 1px solid #242424;
+      border-radius: 22px;
+      padding: 30px;
+      transition: 0.3s;
+    }
+
+    .card:hover {
+      transform: translateY(-6px);
+      border-color: #d4af37;
+    }
+
+    .card h3 {
+      margin: 0 0 10px;
+      font-size: 24px;
+    }
+
+    .price {
+      font-size: 32px;
+      font-weight: 700;
+      color: #d4af37;
+      margin-bottom: 14px;
+    }
+
+    .card p {
+      color: #bdbdbd;
+      line-height: 1.6;
+    }
+
+    .card ul {
+      padding-left: 18px;
+      color: #c3c3c3;
+      line-height: 1.8;
+      text-align: left;
+      margin: 18px 0 20px;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 14px 24px;
+      border-radius: 999px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: 0.3s;
+      font-size: 15px;
+      cursor: pointer;
+      background: #d4af37;
+      color: black;
+      border: 1px solid #d4af37;
+    }
+
+    .btn:hover {
+      background: transparent;
+      color: #d4af37;
+    }
+
+    .labour-wrap {
+      background: #0a0a0a;
+      border-top: 1px solid #1d1d1d;
+      border-bottom: 1px solid #1d1d1d;
+    }
+
+    .price-list {
+      max-width: 950px;
+      margin: 0 auto;
+      background: #111;
+      border: 1px solid #242424;
+      border-radius: 22px;
+      overflow: hidden;
+    }
+
+    .row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      padding: 18px 22px;
+      border-bottom: 1px solid #242424;
+    }
+
+    .row:last-child {
+      border-bottom: none;
+    }
+
+    .row span:first-child {
+      color: #e6e6e6;
+    }
+
+    .row span:last-child {
+      color: #d4af37;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .footer {
+      padding: 28px 20px;
+      text-align: center;
+      color: #8d8d8d;
+      border-top: 1px solid #1d1d1d;
+      background: #090909;
+    }
+
+    .whatsapp {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: #d4af37;
+      color: black;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      box-shadow: 0 10px 24px rgba(0,0,0,0.35);
+      z-index: 1000;
+    }
+
+    .whatsapp i {
+      width: 24px;
+      height: 24px;
+    }
+
+    @media (max-width: 900px) {
+      .cards {
+        grid-template-columns: 1fr;
+      }
+
+      .navbar {
+        flex-direction: column;
+        gap: 12px;
+      }
+
+      .menu {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+
+      .menu a {
+        margin: 6px 10px;
+      }
+
+      .page-hero h1 {
+        font-size: 36px;
+      }
+
+      .section-heading {
+        font-size: 30px;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .section {
+        padding: 60px 16px;
+      }
+
+      .card,
+      .price-list {
+        border-radius: 18px;
+      }
+
+      .row {
+        padding: 16px 14px;
+        font-size: 14px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="navbar">
+    <div class="brand">Charlie's MTB Servicing</div>
+    <div class="menu">
+      <a href="index.html">Home</a>
+      <a href="services.html" class="active">Services</a>
+      <a href="booking.html">Book</a>
+    </div>
+  </div>
+
+  <section class="page-hero">
+    <h1>Servicing & Labour</h1>
+    <p>
+      Clear pricing for full service packages and individual labour jobs.
+      Built for riders who want straightforward pricing and professional work.
+    </p>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-title">Service packages</div>
+      <h2 class="section-heading">Choose the level of service you need</h2>
+      <p class="section-text">
+        From routine checks to full strip-down work, each package is designed to keep your bike performing at its best.
+      </p>
+
+      <div class="cards">
+        <div class="card">
+          <h3>Bronze Service</h3>
+          <div class="price">£50.00</div>
+          <p>A solid entry-level service for general upkeep and safety checks.</p>
+          <ul>
+            <li>Brake and gear check</li>
+            <li>Frame inspection</li>
+            <li>Lubrication</li>
+            <li>Basic setup adjustments</li>
+          </ul>
+          <a class="btn" href="booking.html">Book Bronze</a>
+        </div>
+
+        <div class="card">
+          <h3>Silver Service</h3>
+          <div class="price">£80.00</div>
+          <p>A more detailed service for riders wanting cleaner, smoother performance.</p>
+          <ul>
+            <li>Everything in Bronze</li>
+            <li>Degrease drivetrain</li>
+            <li>Wheel truing</li>
+            <li>Headset service</li>
+          </ul>
+          <a class="btn" href="booking.html">Book Silver</a>
+        </div>
+
+        <div class="card">
+          <h3>Gold Service</h3>
+          <div class="price">£120.00</div>
+          <p>The most complete package for bikes needing major attention.</p>
+          <ul>
+            <li>Everything in Silver</li>
+            <li>Full strip and rebuild</li>
+            <li>Deep clean</li>
+            <li>Full tuning</li>
+          </ul>
+          <a class="btn" href="booking.html">Book Gold</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section labour-wrap">
+    <div class="container">
+      <div class="section-title">Individual labour services</div>
+      <h2 class="section-heading">Detailed labour price list</h2>
+      <p class="section-text">
+        Individual workshop jobs priced clearly so you can book exactly what you need.
+      </p>
+
+      <div class="price-list">
+        <div class="row"><span>Basic labour callout charge</span><span>£25.00</span></div>
+        <div class="row"><span>Fork install</span><span>£35.00</span></div>
+        <div class="row"><span>Headset service</span><span>£25.00</span></div>
+        <div class="row"><span>Forks service from</span><span>£100.00</span></div>
+        <div class="row"><span>Rear suspension service from</span><span>£50.00</span></div>
+        <div class="row"><span>Replace DU bush from</span><span>£10.00</span></div>
+        <div class="row"><span>Replace frame bearings from</span><span>£65.00</span></div>
+        <div class="row"><span>Wheel build (per wheel)</span><span>£25.00</span></div>
+        <div class="row"><span>Box built bike from</span><span>£35.00</span></div>
+        <div class="row"><span>Complete new frame build from</span><span>£90.00</span></div>
+        <div class="row"><span>Hub service (per wheel)</span><span>£25.00</span></div>
+        <div class="row"><span>Wheel truing (per wheel)</span><span>£25.00</span></div>
+        <div class="row"><span>Tubeless tyre setup (per wheel)</span><span>£25.00</span></div>
+        <div class="row"><span>Front and rear brake bleed from</span><span>£40.00</span></div>
+        <div class="row"><span>Mechanical brakes adjustment</span><span>£20.00</span></div>
+        <div class="row"><span>Gear service</span><span>£25.00</span></div>
+        <div class="row"><span>Bottom bracket install</span><span>£25.00</span></div>
+        <div class="row"><span>Install new chain, cassette, index gears</span><span>£35.00</span></div>
+        <div class="row"><span>Internal cable replacement</span><span>£30.00</span></div>
+        <div class="row"><span>Suspension servicing from</span><span>£90.00</span></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="footer">
+    © 2026 Charlie's MTB Servicing
+  </div>
+
+  <a class="whatsapp" href="https://wa.me/447896279332">
+    <i data-lucide="message-circle"></i>
+  </a>
+
+  <script>
+    lucide.createIcons();
+  </script>
+
+</body>
+</html>

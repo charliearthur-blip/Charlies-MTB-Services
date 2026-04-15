@@ -1,0 +1,767 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Charlie's MTB Servicing</title>
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background: #0d0d0d;
+      color: white;
+    }
+
+    .navbar {
+      background: rgba(0, 0, 0, 0.95);
+      padding: 18px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      border-bottom: 1px solid #1f1f1f;
+    }
+
+    .brand {
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: 1px;
+    }
+
+    .menu a {
+      color: #d0d0d0;
+      margin-left: 18px;
+      text-decoration: none;
+      transition: 0.3s;
+      font-size: 15px;
+    }
+
+    .menu a:hover {
+      color: #d4af37;
+    }
+
+    .hero {
+      min-height: 88vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 40px 20px;
+      background:
+        linear-gradient(rgba(0,0,0,0.55), rgba(0,0,0,0.75)),
+        linear-gradient(135deg, #000000, #171717);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-icons i {
+      position: absolute;
+      color: white;
+      opacity: 0.08;
+      width: 48px;
+      height: 48px;
+      stroke-width: 1.5;
+    }
+
+    .hero-icons i:nth-child(1) { top: 12%; left: 8%; }
+    .hero-icons i:nth-child(2) { top: 18%; right: 10%; }
+    .hero-icons i:nth-child(3) { bottom: 18%; left: 12%; }
+    .hero-icons i:nth-child(4) { bottom: 12%; right: 8%; }
+    .hero-icons i:nth-child(5) { top: 50%; left: 6%; }
+    .hero-icons i:nth-child(6) { top: 52%; right: 6%; }
+
+    .hero-content {
+      max-width: 900px;
+      z-index: 2;
+    }
+
+    .hero-tag {
+      display: inline-block;
+      border: 1px solid #d4af37;
+      color: #d4af37;
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      letter-spacing: 1px;
+      margin-bottom: 18px;
+      text-transform: uppercase;
+    }
+
+    .hero h1 {
+      font-size: 56px;
+      margin: 0 0 16px;
+      line-height: 1.1;
+      letter-spacing: 1px;
+    }
+
+    .hero h1 span {
+      color: #d4af37;
+    }
+
+    .hero p {
+      max-width: 720px;
+      margin: 0 auto 28px;
+      color: #c7c7c7;
+      font-size: 18px;
+      line-height: 1.7;
+    }
+
+    .location-line {
+      color: #d4af37;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .location-line i {
+      width: 18px;
+      height: 18px;
+    }
+
+    .hero-buttons {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 28px;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 14px 24px;
+      border-radius: 999px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: 0.3s;
+      font-size: 15px;
+      cursor: pointer;
+    }
+
+    .btn-gold {
+      background: #d4af37;
+      color: black;
+      border: 1px solid #d4af37;
+    }
+
+    .btn-gold:hover {
+      background: transparent;
+      color: #d4af37;
+    }
+
+    .btn-dark {
+      background: transparent;
+      color: white;
+      border: 1px solid #555;
+    }
+
+    .btn-dark:hover {
+      border-color: #d4af37;
+      color: #d4af37;
+    }
+
+    .hero-stats {
+      display: flex;
+      justify-content: center;
+      gap: 18px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+    }
+
+    .stat {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 16px;
+      padding: 18px 22px;
+      min-width: 180px;
+    }
+
+    .stat strong {
+      display: block;
+      font-size: 26px;
+      color: #d4af37;
+      margin-bottom: 6px;
+    }
+
+    .stat span {
+      color: #c4c4c4;
+      font-size: 14px;
+    }
+
+    .section {
+      padding: 80px 20px;
+    }
+
+    .container {
+      max-width: 1180px;
+      margin: auto;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 16px;
+      color: #d4af37;
+      font-size: 16px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    .section-heading {
+      text-align: center;
+      font-size: 38px;
+      margin: 0 0 16px;
+    }
+
+    .section-text {
+      text-align: center;
+      max-width: 760px;
+      margin: 0 auto 42px;
+      color: #bdbdbd;
+      line-height: 1.7;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .card {
+      background: #111;
+      border: 1px solid #242424;
+      border-radius: 22px;
+      padding: 28px;
+      transition: 0.3s;
+    }
+
+    .card:hover {
+      transform: translateY(-6px);
+      border-color: #d4af37;
+    }
+
+    .icon-wrap {
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(212, 175, 55, 0.12);
+      margin-bottom: 18px;
+    }
+
+    .icon-wrap i {
+      width: 24px;
+      height: 24px;
+      color: #d4af37;
+    }
+
+    .card h3 {
+      margin: 0 0 10px;
+      font-size: 22px;
+    }
+
+    .card p {
+      color: #bdbdbd;
+      line-height: 1.6;
+      margin-bottom: 0;
+    }
+
+    .services-preview {
+      background: #0a0a0a;
+    }
+
+    .service-card .price {
+      font-size: 30px;
+      color: #d4af37;
+      margin: 10px 0 14px;
+      font-weight: 700;
+    }
+
+    .service-card ul {
+      padding-left: 18px;
+      color: #c3c3c3;
+      line-height: 1.8;
+      margin-bottom: 18px;
+      text-align: left;
+    }
+
+    .review-form-wrap {
+      max-width: 760px;
+      margin: 0 auto 36px;
+      background: #111;
+      border: 1px solid #242424;
+      border-radius: 22px;
+      padding: 28px;
+    }
+
+    .review-form {
+      display: grid;
+      gap: 14px;
+    }
+
+    .review-form input,
+    .review-form select,
+    .review-form textarea {
+      width: 100%;
+      background: #0d0d0d;
+      border: 1px solid #333;
+      color: white;
+      padding: 14px;
+      border-radius: 14px;
+      font-family: inherit;
+      font-size: 15px;
+    }
+
+    .review-form textarea {
+      min-height: 120px;
+      resize: vertical;
+    }
+
+    .review-form button {
+      justify-self: center;
+      border: none;
+    }
+
+    .review-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      margin-top: 24px;
+    }
+
+    .review-card {
+      background: #111;
+      border: 1px solid #242424;
+      border-radius: 20px;
+      padding: 24px;
+    }
+
+    .review-stars {
+      color: #d4af37;
+      letter-spacing: 2px;
+      margin-bottom: 12px;
+      font-size: 18px;
+    }
+
+    .review-card p {
+      color: #c7c7c7;
+      line-height: 1.7;
+      margin: 0 0 16px;
+    }
+
+    .review-card strong {
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .review-card span {
+      color: #8f8f8f;
+      font-size: 14px;
+    }
+
+    .empty-reviews {
+      text-align: center;
+      color: #9b9b9b;
+      padding: 28px;
+      background: #111;
+      border: 1px dashed #3a3a3a;
+      border-radius: 20px;
+      max-width: 760px;
+      margin: 0 auto;
+    }
+
+    .cta-strip {
+      background: linear-gradient(135deg, #d4af37, #b89423);
+      color: black;
+      border-radius: 24px;
+      padding: 34px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .cta-strip h3 {
+      margin: 0 0 8px;
+      font-size: 30px;
+    }
+
+    .cta-strip p {
+      margin: 0;
+      max-width: 650px;
+      line-height: 1.6;
+    }
+
+    .cta-strip .btn-dark {
+      color: black;
+      border-color: rgba(0,0,0,0.4);
+    }
+
+    .cta-strip .btn-dark:hover {
+      background: black;
+      color: white;
+      border-color: black;
+    }
+
+    .footer {
+      padding: 28px 20px;
+      text-align: center;
+      color: #8d8d8d;
+      border-top: 1px solid #1d1d1d;
+      background: #090909;
+    }
+
+    .whatsapp {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: #d4af37;
+      color: black;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      box-shadow: 0 10px 24px rgba(0,0,0,0.35);
+      z-index: 1000;
+    }
+
+    .whatsapp i {
+      width: 24px;
+      height: 24px;
+    }
+
+    @media (max-width: 900px) {
+      .grid-3,
+      .review-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero h1 {
+        font-size: 38px;
+      }
+
+      .section-heading {
+        font-size: 30px;
+      }
+
+      .navbar {
+        flex-direction: column;
+        gap: 12px;
+      }
+
+      .menu {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+
+      .menu a {
+        margin: 6px 10px;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .hero {
+        min-height: 78vh;
+      }
+
+      .hero h1 {
+        font-size: 30px;
+      }
+
+      .hero p {
+        font-size: 16px;
+      }
+
+      .stat {
+        min-width: 140px;
+        padding: 16px;
+      }
+
+      .section {
+        padding: 60px 16px;
+      }
+
+      .card,
+      .review-form-wrap,
+      .review-card,
+      .empty-reviews {
+        padding: 22px;
+      }
+
+      .cta-strip h3 {
+        font-size: 24px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="navbar">
+    <div class="brand">Charlie's MTB Servicing</div>
+    <div class="menu">
+      <a href="index.html">Home</a>
+      <a href="services.html">Services</a>
+      <a href="booking.html">Book</a>
+    </div>
+  </div>
+
+  <section class="hero">
+    <div class="hero-icons">
+      <i data-lucide="bike"></i>
+      <i data-lucide="disc"></i>
+      <i data-lucide="wrench"></i>
+      <i data-lucide="cog"></i>
+      <i data-lucide="circle-dot"></i>
+      <i data-lucide="settings-2"></i>
+    </div>
+
+    <div class="hero-content">
+      <div class="hero-tag">Trusted MTB servicing</div>
+      <h1>Keep Your Bike Running <span>At Its Best</span></h1>
+      <p>
+        Professional mountain bike servicing, repairs, builds and performance tuning.
+        Built for riders who want reliability, speed and workshop-level attention to detail.
+        We offer a pick up and drop off service free of charge within 15 miles of the G75 postcode.
+      </p>
+
+      <div class="location-line">
+        <i data-lucide="map-pin"></i>
+        <span>Located in Glasgow</span>
+      </div>
+
+      <div class="hero-buttons">
+        <a class="btn btn-gold" href="booking.html">Book a Service</a>
+        <a class="btn btn-dark" href="services.html">View Services</a>
+      </div>
+
+      <div class="hero-stats">
+        <div class="stat">
+          <strong>100+</strong>
+          <span>Bikes serviced over the years</span>
+        </div>
+        <div class="stat">
+          <strong>Fast</strong>
+          <span>Turnaround times</span>
+        </div>
+        <div class="stat">
+          <strong>5★</strong>
+          <span>Customer experience</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-title">Why riders choose Charlie's MTB Servicing</div>
+      <h2 class="section-heading">A service that feels like a serious business</h2>
+      <p class="section-text">
+        Give visitors the feeling that they are booking with a busy, trusted specialist.
+        This homepage is designed to show professionalism, quality and confidence from the first second.
+      </p>
+
+      <div class="grid-3">
+        <div class="card">
+          <div class="icon-wrap"><i data-lucide="shield-check"></i></div>
+          <h3>Trusted Workmanship</h3>
+          <p>Every bike is checked carefully with a focus on safety, precision and lasting performance.</p>
+        </div>
+
+        <div class="card">
+          <div class="icon-wrap"><i data-lucide="timer-reset"></i></div>
+          <h3>Fast Turnaround</h3>
+          <p>Quick service times to help riders get back on the trails without unnecessary waiting around.</p>
+        </div>
+
+        <div class="card">
+          <div class="icon-wrap"><i data-lucide="badge-pound-sterling"></i></div>
+          <h3>Clear Pricing</h3>
+          <p>Simple, upfront pricing for packages and labour work so customers know exactly what to expect. Multiple individual services carried out at the same time automatically get a 10% discount.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section services-preview">
+    <div class="container">
+      <div class="section-title">Popular options</div>
+      <h2 class="section-heading">Most-booked servicing packages</h2>
+      <p class="section-text">
+        Show your key offers straight away so visitors can instantly understand what you do.
+      </p>
+
+      <div class="grid-3">
+        <div class="card service-card">
+          <h3>Bronze Service</h3>
+          <div class="price">£50</div>
+          <ul>
+            <li>Brake and gear check</li>
+            <li>Frame inspection</li>
+            <li>Lubrication</li>
+            <li>Basic setup adjustments</li>
+          </ul>
+          <a class="btn btn-gold" href="booking.html">Book Bronze</a>
+        </div>
+
+        <div class="card service-card">
+          <h3>Silver Service</h3>
+          <div class="price">£80</div>
+          <ul>
+            <li>Everything in Bronze</li>
+            <li>Degrease drivetrain</li>
+            <li>Wheel truing</li>
+            <li>Headset service</li>
+          </ul>
+          <a class="btn btn-gold" href="booking.html">Book Silver</a>
+        </div>
+
+        <div class="card service-card">
+          <h3>Gold Service</h3>
+          <div class="price">£120</div>
+          <ul>
+            <li>Everything in Silver</li>
+            <li>Full strip and rebuild</li>
+            <li>Deep clean</li>
+            <li>Full tuning</li>
+          </ul>
+          <a class="btn btn-gold" href="booking.html">Book Gold</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-title">Customer reviews</div>
+      <h2 class="section-heading">Leave a review</h2>
+      <p class="section-text">
+        Customers can leave feedback below. Reviews added here are saved in the browser on this device.
+      </p>
+
+      <div class="review-form-wrap">
+        <form class="review-form" id="reviewForm">
+          <input type="text" id="reviewName" placeholder="Your name" required>
+          <select id="reviewRating" required>
+            <option value="">Choose a rating</option>
+            <option value="5">5 Stars</option>
+            <option value="4">4 Stars</option>
+            <option value="3">3 Stars</option>
+            <option value="2">2 Stars</option>
+            <option value="1">1 Star</option>
+          </select>
+          <textarea id="reviewText" placeholder="Write your review here..." required></textarea>
+          <button type="submit" class="btn btn-gold">Submit Review</button>
+        </form>
+      </div>
+
+      <div id="reviewsContainer"></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="cta-strip">
+        <div>
+          <h3>Ready to book your service?</h3>
+          <p>Get your bike running perfectly again with a professional service.</p>
+        </div>
+
+        <div>
+          <a href="booking.html" class="btn btn-dark">Book Now</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="footer">
+    © 2026 Charlie's MTB Servicing
+  </div>
+
+  <a class="whatsapp" href="https://wa.me/447896279332">
+    <i data-lucide="message-circle"></i>
+  </a>
+
+  <script>
+    lucide.createIcons();
+
+    const reviewForm = document.getElementById('reviewForm');
+    const reviewsContainer = document.getElementById('reviewsContainer');
+    const storageKey = 'charlies_mtb_reviews';
+
+    function getReviews() {
+      return JSON.parse(localStorage.getItem(storageKey) || '[]');
+    }
+
+    function saveReviews(reviews) {
+      localStorage.setItem(storageKey, JSON.stringify(reviews));
+    }
+
+    function renderReviews() {
+      const reviews = getReviews();
+
+      if (reviews.length === 0) {
+        reviewsContainer.innerHTML = `
+          <div class="empty-reviews">
+            No reviews have been left yet. Be the first to leave feedback.
+          </div>
+        `;
+        return;
+      }
+
+      reviewsContainer.innerHTML = `
+        <div class="review-grid">
+          ${reviews.map(review => `
+            <div class="review-card">
+              <div class="review-stars">${'★'.repeat(review.rating)}${'☆'.repeat(5 - review.rating)}</div>
+              <p>${review.text}</p>
+              <strong>${review.name}</strong>
+              <span>${review.date}</span>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    reviewForm.addEventListener('submit', function(event) {
+      event.preventDefault();
+
+      const name = document.getElementById('reviewName').value.trim();
+      const rating = parseInt(document.getElementById('reviewRating').value, 10);
+      const text = document.getElementById('reviewText').value.trim();
+
+      if (!name || !rating || !text) return;
+
+      const reviews = getReviews();
+
+      reviews.unshift({
+        name,
+        rating,
+        text,
+        date: new Date().toLocaleDateString('en-GB')
+      });
+
+      saveReviews(reviews);
+      reviewForm.reset();
+      renderReviews();
+    });
+
+    renderReviews();
+  </script>
+
+</body>
+</html>
