@@ -295,89 +295,9 @@
       text-align: left;
     }
 
-    .review-form-wrap {
-      max-width: 760px;
-      margin: 0 auto 36px;
-      background: #111;
-      border: 1px solid #242424;
-      border-radius: 22px;
-      padding: 28px;
-    }
-
-    .review-form {
-      display: grid;
-      gap: 14px;
-    }
-
-    .review-form input,
-    .review-form select,
-    .review-form textarea {
-      width: 100%;
-      background: #0d0d0d;
-      border: 1px solid #333;
-      color: white;
-      padding: 14px;
-      border-radius: 14px;
-      font-family: inherit;
-      font-size: 15px;
-    }
-
-    .review-form textarea {
-      min-height: 120px;
-      resize: vertical;
-    }
-
-    .review-form button {
-      justify-self: center;
-      border: none;
-    }
-
-    .review-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 24px;
-      margin-top: 24px;
-    }
-
-    .review-card {
-      background: #111;
-      border: 1px solid #242424;
-      border-radius: 20px;
-      padding: 24px;
-    }
-
-    .review-stars {
-      color: #d4af37;
-      letter-spacing: 2px;
-      margin-bottom: 12px;
-      font-size: 18px;
-    }
-
-    .review-card p {
-      color: #c7c7c7;
-      line-height: 1.7;
-      margin: 0 0 16px;
-    }
-
-    .review-card strong {
-      display: block;
-      margin-bottom: 4px;
-    }
-
-    .review-card span {
-      color: #8f8f8f;
-      font-size: 14px;
-    }
-
-    .empty-reviews {
+    .trustpilot-card {
       text-align: center;
-      color: #9b9b9b;
-      padding: 28px;
-      background: #111;
-      border: 1px dashed #3a3a3a;
-      border-radius: 20px;
-      max-width: 760px;
-      margin: 0 auto;
+      padding: 30px;
     }
 
     .cta-strip {
@@ -445,8 +365,7 @@
     }
 
     @media (max-width: 900px) {
-      .grid-3,
-      .review-grid {
+      .grid-3 {
         grid-template-columns: 1fr;
       }
 
@@ -496,10 +415,7 @@
         padding: 60px 16px;
       }
 
-      .card,
-      .review-form-wrap,
-      .review-card,
-      .empty-reviews {
+      .card {
         padding: 22px;
       }
 
@@ -648,28 +564,29 @@
   <section class="section">
     <div class="container">
       <div class="section-title">Customer reviews</div>
-      <h2 class="section-heading">Leave a review</h2>
+      <h2 class="section-heading">Trusted by riders</h2>
       <p class="section-text">
-        Customers can leave feedback below. Reviews added here are saved in the browser on this device.
+        See what customers are saying about Charlie's MTB Servicing.
       </p>
 
-      <div class="review-form-wrap">
-        <form class="review-form" id="reviewForm">
-          <input type="text" id="reviewName" placeholder="Your name" required>
-          <select id="reviewRating" required>
-            <option value="">Choose a rating</option>
-            <option value="5">5 Stars</option>
-            <option value="4">4 Stars</option>
-            <option value="3">3 Stars</option>
-            <option value="2">2 Stars</option>
-            <option value="1">1 Star</option>
-          </select>
-          <textarea id="reviewText" placeholder="Write your review here..." required></textarea>
-          <button type="submit" class="btn btn-gold">Submit Review</button>
-        </form>
-      </div>
+      <div class="card trustpilot-card">
+        <div
+          class="trustpilot-widget"
+          data-locale="en-GB"
+          data-template-id="5419b6ffb0d04a076446a9af"
+          data-businessunit-id="YOUR_BUSINESS_ID"
+          data-style-height="20px"
+          data-style-width="100%"
+          data-theme="dark">
+          <a href="https://uk.trustpilot.com/review/YOURDOMAIN" target="_blank" rel="noopener">Trustpilot</a>
+        </div>
 
-      <div id="reviewsContainer"></div>
+        <br><br>
+
+        <a href="https://uk.trustpilot.com/evaluate/YOURDOMAIN" target="_blank" rel="noopener" class="btn btn-gold">
+          Leave a Review
+        </a>
+      </div>
     </div>
   </section>
 
@@ -696,71 +613,9 @@
     <i data-lucide="message-circle"></i>
   </a>
 
+  <script src="https://widget.trustpilot.com/bootstrap/v5/tp.widget.bootstrap.min.js" async></script>
   <script>
     lucide.createIcons();
-
-    const reviewForm = document.getElementById('reviewForm');
-    const reviewsContainer = document.getElementById('reviewsContainer');
-    const storageKey = 'charlies_mtb_reviews';
-
-    function getReviews() {
-      return JSON.parse(localStorage.getItem(storageKey) || '[]');
-    }
-
-    function saveReviews(reviews) {
-      localStorage.setItem(storageKey, JSON.stringify(reviews));
-    }
-
-    function renderReviews() {
-      const reviews = getReviews();
-
-      if (reviews.length === 0) {
-        reviewsContainer.innerHTML = `
-          <div class="empty-reviews">
-            No reviews have been left yet. Be the first to leave feedback.
-          </div>
-        `;
-        return;
-      }
-
-      reviewsContainer.innerHTML = `
-        <div class="review-grid">
-          ${reviews.map(review => `
-            <div class="review-card">
-              <div class="review-stars">${'★'.repeat(review.rating)}${'☆'.repeat(5 - review.rating)}</div>
-              <p>${review.text}</p>
-              <strong>${review.name}</strong>
-              <span>${review.date}</span>
-            </div>
-          `).join('')}
-        </div>
-      `;
-    }
-
-    reviewForm.addEventListener('submit', function(event) {
-      event.preventDefault();
-
-      const name = document.getElementById('reviewName').value.trim();
-      const rating = parseInt(document.getElementById('reviewRating').value, 10);
-      const text = document.getElementById('reviewText').value.trim();
-
-      if (!name || !rating || !text) return;
-
-      const reviews = getReviews();
-
-      reviews.unshift({
-        name,
-        rating,
-        text,
-        date: new Date().toLocaleDateString('en-GB')
-      });
-
-      saveReviews(reviews);
-      reviewForm.reset();
-      renderReviews();
-    });
-
-    renderReviews();
   </script>
 
 </body>
